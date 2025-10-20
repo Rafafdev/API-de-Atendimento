@@ -1,0 +1,236 @@
+{
+	"info": {
+		"_postman_id": "b8c7d64c-297d-4aee-85ad-f23922a4e5d2",
+		"name": "atendimento api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20176297",
+		"_collection_link": "https://www.postman.com/interstellar-shadow-236225/projeto-java-atendimento-api/collection/n0xmpqj/atendimento-api?action=share&source=collection_link&creator=20176297"
+	},
+	"item": [
+		{
+			"name": "buscar paciente",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/pacientes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pacientes"
+					]
+				},
+				"description": "Esse endpoint busca todos os atendimentos existentes."
+			},
+			"response": []
+		},
+		{
+			"name": "criar paciente",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"cpf\": \"11171115511\",\r\n    \"nome\": \"amanda\",\r\n    \"telefone\": \"11339978688\"\r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pacientes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pacientes"
+					]
+				},
+				"description": "Endpoint que cria um novo paciente"
+			},
+			"response": []
+		},
+		{
+			"name": "atualizar paciente",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nome\": \"amanda da silva\",\r\n    \"cpf\": \"11122233344\",\r\n    \"telefone\": \"11999998888\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pacientes/5",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pacientes",
+						"5"
+					]
+				},
+				"description": "Endpoint de atualizar dados do paciente"
+			},
+			"response": []
+		},
+		{
+			"name": "buscar pacientes condicoes",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/pacientes/4/condicoes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pacientes",
+						"4",
+						"condicoes"
+					]
+				},
+				"description": "Busca paciente e os atendimentos vinculado a ele"
+			},
+			"response": []
+		},
+		{
+			"name": "buscar atendimento",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/atendimentos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"atendimentos"
+					]
+				},
+				"description": "Endpoint que busca todos atendimentos existentes"
+			},
+			"response": []
+		},
+		{
+			"name": "criar atendimento",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"pacienteId\": 1,\r\n  \"cid10Id\": 7,\r\n  \"descricao\": \"testando o envio de email\",\r\n  \"observacoes\": \"acompanhamento e retono em 7 dias\"\r\n}\r\n\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/atendimentos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"atendimentos"
+					]
+				},
+				"description": "Endpoint que cria um novo atendimento para o paciente"
+			},
+			"response": []
+		},
+		{
+			"name": "atualizar atendimento",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"descricao\": \"Consulta de rotina\",\r\n    \"observacoes\": \"Paciente melhorando mais que o esperado\",\r\n    \"pacienteId\": 4,\r\n    \"cid10Id\": 3,\r\n    \"dataAtendimento\": \"2025-10-19\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/atendimentos/2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"atendimentos",
+						"2"
+					]
+				},
+				"description": "Endpoint de atualizar alguma informação do atendimento"
+			},
+			"response": []
+		},
+		{
+			"name": "CID-10",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/cid10",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"cid10"
+					]
+				},
+				"description": "Busca todos os CID´s existentes no banco de dados"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
